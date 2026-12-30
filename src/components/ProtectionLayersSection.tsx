@@ -7,6 +7,9 @@ import {
   computeStickyProgress,
   easeInOutCubic,
 } from '../utils/scrollChoreography';
+import ppfImg from '../assets/images/service_ppf_film_1798605671899.jpg';
+import ceramicImg from '../assets/images/service_ceramic_gloss_1798605672207.jpg';
+import grapheneImg from '../assets/images/service_graphene_dark_1798605671408.jpg';
 
 interface ProtectionLayersSectionProps {
   t: TranslationBundle;
@@ -17,26 +20,11 @@ const LAYER_MEDIA: ReadonlyArray<{
   image: string;
   serviceId: ServiceId;
 }> = [
-  {
-    image: '/src/assets/images/service_ppf_film_1798605671899.jpg',
-    serviceId: 'ppf',
-  },
-  {
-    image: '/src/assets/images/service_ceramic_gloss_1798605672207.jpg',
-    serviceId: 'ceramic',
-  },
-  {
-    image: '/src/assets/images/hero_studio_tunnel_1798605670879.jpg',
-    serviceId: 'ppf',
-  },
-  {
-    image: '/src/assets/images/service_graphene_dark_1798605671408.jpg',
-    serviceId: 'graphene',
-  },
-  {
-    image: '/src/assets/images/service_ppf_film_1798605671899.jpg',
-    serviceId: 'car-wash',
-  },
+  { image: ppfImg, serviceId: 'ppf' },
+  { image: ceramicImg, serviceId: 'ceramic' },
+  { image: HERO_IMAGE_PATH, serviceId: 'ppf' },
+  { image: grapheneImg, serviceId: 'graphene' },
+  { image: ppfImg, serviceId: 'car-wash' },
 ];
 
 /**
