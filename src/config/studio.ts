@@ -1,3 +1,8 @@
+import heroImg from '../assets/images/hero_studio_tunnel_1798605670879.jpg';
+import ppfImg from '../assets/images/service_ppf_film_1798605671899.jpg';
+import ceramicImg from '../assets/images/service_ceramic_gloss_1798605672207.jpg';
+import grapheneImg from '../assets/images/service_graphene_dark_1798605671408.jpg';
+
 export type ServiceId =
   | 'ppf'
   | 'ceramic'
@@ -63,7 +68,7 @@ export const STUDIO_CONFIG = {
         en: '5 to 10 years',
         kn: '5 ರಿಂದ 10 ವರ್ಷಗಳು',
       },
-      image: '/src/assets/images/service_ppf_film_1798605671899.jpg',
+      image: ppfImg,
     },
     {
       id: 'ceramic',
@@ -77,7 +82,7 @@ export const STUDIO_CONFIG = {
         en: '2 to 5 years',
         kn: '2 ರಿಂದ 5 ವರ್ಷಗಳು',
       },
-      image: '/src/assets/images/service_ceramic_gloss_1798605672207.jpg',
+      image: ceramicImg,
     },
     {
       id: 'graphene',
@@ -91,7 +96,7 @@ export const STUDIO_CONFIG = {
         en: '3 to 6 years',
         kn: '3 ರಿಂದ 6 ವರ್ಷಗಳು',
       },
-      image: '/src/assets/images/service_graphene_dark_1798605671408.jpg',
+      image: grapheneImg,
     },
     {
       id: 'denting-painting',
@@ -126,4 +131,4 @@ export const STUDIO_CONFIG = {
   ] as ServiceConfig[],
 } as const;
 
-export const HERO_IMAGE_PATH = '/src/assets/images/hero_studio_tunnel_1798605670879.jpg';
+export const HERO_IMAGE_PATH = heroImg;
