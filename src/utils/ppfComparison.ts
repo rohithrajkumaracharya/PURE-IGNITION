@@ -1,3 +1,7 @@
+import heroImg from '../assets/images/hero_studio_tunnel_1798605670879.jpg';
+import ppfImg from '../assets/images/service_ppf_film_1798605671899.jpg';
+import grapheneImg from '../assets/images/service_graphene_dark_1798605671408.jpg';
+
 export type PpfFinishId = 'gloss' | 'matte' | 'spray-on' | 'selected-panels';
 
 export interface PpfFinishMeta {
@@ -20,7 +24,7 @@ export interface PpfFinishMeta {
 export const PPF_FINISHES: readonly PpfFinishMeta[] = [
   {
     id: 'gloss',
-    image: '/src/assets/images/service_ppf_film_1798605671899.jpg',
+    image: ppfImg,
     durabilityEn: '5 to 10 years',
     durabilityKn: '5 ರಿಂದ 10 ವರ್ಷಗಳು',
     afterFilter: 'brightness(1.08) contrast(1.18) saturate(1.16)',
@@ -31,7 +35,7 @@ export const PPF_FINISHES: readonly PpfFinishMeta[] = [
   },
   {
     id: 'matte',
-    image: '/src/assets/images/hero_studio_tunnel_1798605670879.jpg',
+    image: heroImg,
     durabilityEn: '5 to 10 years',
     durabilityKn: '5 ರಿಂದ 10 ವರ್ಷಗಳು',
     afterFilter: 'brightness(1.02) contrast(0.8) saturate(0.16)',
@@ -42,7 +46,7 @@ export const PPF_FINISHES: readonly PpfFinishMeta[] = [
   },
   {
     id: 'spray-on',
-    image: '/src/assets/images/service_graphene_dark_1798605671408.jpg',
+    image: grapheneImg,
     durabilityEn: '5 to 10 years',
     durabilityKn: '5 ರಿಂದ 10 ವರ್ಷಗಳು',
     afterFilter: 'brightness(1.08) contrast(1.2) saturate(1.12)',
@@ -53,7 +57,7 @@ export const PPF_FINISHES: readonly PpfFinishMeta[] = [
   },
   {
     id: 'selected-panels',
-    image: '/src/assets/images/service_ppf_film_1798605671899.jpg',
+    image: ppfImg,
     durabilityEn: '5 to 10 years',
     durabilityKn: '5 ರಿಂದ 10 ವರ್ಷಗಳು',
     afterFilter: 'brightness(1.06) contrast(1.16) saturate(1.14)',
@@ -67,17 +71,3 @@ export const PPF_FINISHES: readonly PpfFinishMeta[] = [
 export function clampGatePercent(value: number): number {
   if (Number.isNaN(value)) return 50;
   return Math.max(0, Math.min(100, value));
-}
-
-export function pointerClientXToPercent(
-  clientX: number,
-  rectLeft: number,
-  rectWidth: number
-): number {
-  if (rectWidth <= 0) return 50;
-  return clampGatePercent(((clientX - rectLeft) / rectWidth) * 100);
-}
-
-export function getPpfFinishById(id: PpfFinishId): PpfFinishMeta {
-  return PPF_FINISHES.find((f) => f.id === id) ?? PPF_FINISHES[0];
-}
