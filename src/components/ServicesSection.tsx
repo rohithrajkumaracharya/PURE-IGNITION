@@ -12,6 +12,7 @@ import {
   computeStickyProgress,
 } from '../utils/scrollChoreography';
 import { useSmoothScroll } from './SmoothScroll';
+import { Reveal } from './Reveal';
 
 interface ServicesSectionProps {
   t: TranslationBundle;
@@ -105,10 +106,10 @@ function ServiceCard({
     <button
       type="button"
       onClick={onSelect}
-      className={`sheen-hover group relative flex flex-col justify-between text-left shrink-0 snap-start w-[300px] sm:w-[350px] lg:w-[380px] min-h-[430px] sm:min-h-[465px] overflow-hidden rounded-sm border transition-colors duration-200 bg-[#141417] ${
+      className={`pi-service-card sheen-hover group flex flex-col justify-between text-left shrink-0 snap-start w-[300px] sm:w-[350px] lg:w-[380px] min-h-[430px] sm:min-h-[465px] rounded-sm border bg-[#141417] ${
         isActive
           ? 'border-[#FF6A1A]'
-          : 'border-[rgba(245,242,235,0.12)] hover:border-[rgba(245,242,235,0.34)]'
+          : 'border-[rgba(245,242,235,0.12)] hover:border-[rgba(245,242,235,0.38)]'
       }`}
     >
       {hasPhoto ? (
@@ -118,7 +119,7 @@ function ServiceCard({
             alt={`${content.title} at Pure Ignition Mysuru`}
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.05]"
+            className="pi-service-card-img absolute inset-0 h-full w-full object-cover object-center"
           />
           <div
             aria-hidden="true"
@@ -292,7 +293,7 @@ export function ServicesSection({
       <div className="lg:sticky lg:top-16 lg:min-h-[calc(100svh-4rem)] flex flex-col justify-center py-20 lg:py-10 overflow-hidden">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 mb-8">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
+            <Reveal variant="up" className="max-w-2xl">
               <p className="text-sm font-medium text-[#FF6A1A]">
                 {t.servicesSection.kicker}
               </p>
@@ -302,9 +303,9 @@ export function ServicesSection({
               <p className="mt-3 text-sm sm:text-base text-[#A9A49A] leading-relaxed max-w-xl">
                 {t.servicesSection.subheading}
               </p>
-            </div>
+            </Reveal>
 
-            <div className="flex items-center gap-4 shrink-0">
+            <Reveal variant="right" delayMs={90} className="flex items-center gap-4 shrink-0">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-xs tabular-nums text-[#F5F2EB]">
                   {String(activeCardIndex + 1).padStart(2, '0')} /{' '}
@@ -337,9 +338,9 @@ export function ServicesSection({
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
-            </div>
+            </Reveal>
           </div>
-          <div className="ignition-rule mt-6" />
+          <Reveal variant="rule" delayMs={80} className="ignition-rule mt-6" />
         </div>
 
         {/* Horizontal glide track (scroll-scrubbed on lg+, touch snap on mobile/tablet) */}
@@ -358,17 +359,23 @@ export function ServicesSection({
         >
           <div
             ref={trackRef}
-            className="flex gap-5 w-max pb-2 pr-6 will-change-transform"
+            className="flex gap-5 w-max py-2 pr-6 will-change-transform"
           >
-            {STUDIO_CONFIG.services.map((service) => (
-              <ServiceCard
+            {STUDIO_CONFIG.services.map((service, idx) => (
+              <Reveal
                 key={service.id}
-                service={service}
-                t={t}
-                lang={lang}
-                isActive={activeServiceId === service.id}
-                onSelect={() => onSelectService(service.id)}
-              />
+                variant="up"
+                delayMs={idx * 65}
+                className="shrink-0 snap-start"
+              >
+                <ServiceCard
+                  service={service}
+                  t={t}
+                  lang={lang}
+                  isActive={activeServiceId === service.id}
+                  onSelect={() => onSelectService(service.id)}
+                />
+              </Reveal>
             ))}
           </div>
         </div>

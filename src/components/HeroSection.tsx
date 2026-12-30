@@ -96,6 +96,13 @@ export function HeroSection({
           />
         )}
 
+        {/* Slow studio inspection light sweep gliding across polished car paint */}
+        {!imgFailed && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="pi-hero-light-sweep" />
+          </div>
+        )}
+
         {/* Measured contrast scrim for crisp WCAG AA legibility */}
         <div
           aria-hidden="true"
@@ -151,14 +158,18 @@ export function HeroSection({
             </div>
           </div>
 
-          <h1 className="max-w-3xl font-display font-bold tracking-tight text-[#F5F2EB] leading-[1.04] text-[clamp(2.35rem,5vw,4.25rem)]">
-            <span className="block">{t.hero.headlineLine1}</span>
-            <span className="block text-[#F5F2EB]/90">{t.hero.headlineLine2}</span>
-          </h1>
+          <Reveal variant="up" delayMs={40}>
+            <h1 className="max-w-3xl font-display font-bold tracking-tight text-[#F5F2EB] leading-[1.04] text-[clamp(2.35rem,5vw,4.25rem)]">
+              <span className="block">{t.hero.headlineLine1}</span>
+              <span className="block text-[#F5F2EB]/90">{t.hero.headlineLine2}</span>
+            </h1>
+          </Reveal>
 
-          <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#D6D1C7]">
-            {t.hero.subline}
-          </p>
+          <Reveal variant="up" delayMs={120}>
+            <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#D6D1C7]">
+              {t.hero.subline}
+            </p>
+          </Reveal>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <button

@@ -10,6 +10,7 @@ import {
 import ppfImg from '../assets/images/service_ppf_film_1798605671899.jpg';
 import ceramicImg from '../assets/images/service_ceramic_gloss_1798605672207.jpg';
 import grapheneImg from '../assets/images/service_graphene_dark_1798605671408.jpg';
+import { Reveal } from './Reveal';
 
 interface ProtectionLayersSectionProps {
   t: TranslationBundle;
@@ -139,38 +140,41 @@ export function ProtectionLayersSection({
     >
       {/* Mobile / reduced-motion friendly stacked overview */}
       <div className="md:hidden px-4 py-20 mx-auto max-w-6xl">
-        <p className="text-sm font-medium text-[#FF6A1A]">{t.layersSection.kicker}</p>
-        <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F2EB]">
-          {t.layersSection.heading}
-        </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[#A9A49A]">
-          {t.layersSection.subheading}
-        </p>
+        <Reveal variant="up">
+          <p className="text-sm font-medium text-[#FF6A1A]">{t.layersSection.kicker}</p>
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F2EB]">
+            {t.layersSection.heading}
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#A9A49A]">
+            {t.layersSection.subheading}
+          </p>
+        </Reveal>
 
         <div className="mt-8 grid grid-cols-1 gap-4">
           {t.layersSection.cards.map((card, idx) => {
             const media = LAYER_MEDIA[idx] ?? LAYER_MEDIA[0];
             return (
-              <button
-                key={card.index}
-                type="button"
-                onClick={() => onSelectService(media.serviceId)}
-                className="group relative flex items-end overflow-hidden rounded-sm border border-[rgba(245,242,235,0.12)] aspect-[16/9] text-left"
-              >
-                <img
-                  src={media.image}
-                  alt={card.title}
-                  referrerPolicy="no-referrer"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D]/90 via-[#0B0B0D]/35 to-transparent" />
-                <div className="relative z-10 p-4">
-                  <p className="font-mono text-xs text-[#FF6A1A]">{card.index}</p>
-                  <p className="font-display text-lg font-semibold text-[#F5F2EB]">
-                    {card.title}
-                  </p>
-                </div>
-              </button>
+              <Reveal key={card.index} variant="up" delayMs={idx * 65}>
+                <button
+                  type="button"
+                  onClick={() => onSelectService(media.serviceId)}
+                  className="pi-service-card sheen-hover group relative flex items-end w-full rounded-sm border border-[rgba(245,242,235,0.12)] aspect-[16/9] text-left"
+                >
+                  <img
+                    src={media.image}
+                    alt={card.title}
+                    referrerPolicy="no-referrer"
+                    className="pi-service-card-img absolute inset-0 h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D]/90 via-[#0B0B0D]/35 to-transparent" />
+                  <div className="relative z-10 p-4">
+                    <p className="font-mono text-xs text-[#FF6A1A]">{card.index}</p>
+                    <p className="font-display text-lg font-semibold text-[#F5F2EB]">
+                      {card.title}
+                    </p>
+                  </div>
+                </button>
+              </Reveal>
             );
           })}
         </div>
