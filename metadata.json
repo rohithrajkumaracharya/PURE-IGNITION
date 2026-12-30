@@ -1,0 +1,6 @@
+{
+  "name": "Pure Ignition",
+  "description": "PPF and car detailing studio in Hebbal 1st Stage, Mysuru. Paint protection film, ceramic and graphene coating, interior detailing, denting and painting, and car wash.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
